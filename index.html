@@ -1,0 +1,89 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PROMPT//CLASH</title>
+<link href="https://fonts.googleapis.com/css2?family=Silkscreen:wght@400;700&family=Space+Grotesk:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0d0a24;--panel:#17123a;--paper:#eeeaff;--vio:#7a5cff;--mint:#3dffd0;--coral:#ff4f70}
+*{box-sizing:border-box;margin:0}body{background:var(--ink);color:var(--paper);font:16px/1.5 'Space Grotesk',sans-serif}
+h1,h2,h3,button,.px{font-family:Silkscreen,monospace}
+header{display:flex;gap:8px;flex-wrap:wrap;align-items:center;padding:12px 5vw;border-bottom:3px solid var(--vio)}header b{margin-right:auto}
+main{max-width:980px;margin:auto;padding:24px 16px}
+.hero{position:relative;border:3px solid var(--paper);overflow:hidden}canvas{width:100%;height:280px;display:block;image-rendering:pixelated}
+.hero h1{position:absolute;left:16px;bottom:8px;font-size:clamp(2.4rem,10vw,6.5rem);line-height:.85;text-shadow:5px 5px 0 var(--vio)}
+button{background:var(--paper);color:var(--ink);border:0;padding:9px 14px;cursor:pointer;box-shadow:4px 4px 0 var(--vio)}button:hover{background:var(--mint)}:focus-visible{outline:3px solid var(--coral)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:22px}
+.card{border:3px solid var(--vio);background:var(--panel);padding:16px;display:flex;flex-direction:column;gap:10px;align-items:start}.card p{flex:1}
+textarea,input{width:100%;background:#080618;color:var(--paper);border:3px solid var(--vio);padding:12px;font:inherit}textarea{min-height:220px}
+.brief{border-left:8px solid var(--mint);padding:8px 16px;margin:16px 0}.warn{color:var(--coral)}
+.bar{height:12px;background:#080618;margin-bottom:8px}.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--mint) 0 6px,transparent 6px 8px)}
+table{width:100%;border-collapse:collapse}td{padding:6px;border-bottom:1px solid var(--vio)}tr.me{background:var(--vio)}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}
+</style>
+<header><b class="px">PROMPT//CLASH</b><span id="rank" class="px"></span><button onclick="home()">Play</button><button onclick="league()">League</button><button onclick="dojo()">Dojo</button></header>
+<main id="m"></main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/peerjs/1.5.4/peerjs.min.js"></script>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let P={rp:0,w:0,l:0,streak:0};try{Object.assign(P,JSON.parse(localStorage.pc||'{}'))}catch{}
+const TIERS=['BIT','BYTE','KERNEL','VECTOR','TENSOR','ORACLE'];
+const rankName=rp=>rp>=500?'ORACLE':TIERS[rp/100|0]+' '+['III','II','I'][(rp%100)/34|0];
+function save(){try{localStorage.pc=JSON.stringify(P)}catch{}$('rank').textContent=rankName(P.rp)+' '+P.rp+' RP'}
+
+const TASK=['triage a flood of support tickets','turn a messy meeting transcript into decisions','review a pull request','plan a week of meals','explain compound interest','extract data from scanned invoices','write release notes','coach someone for a job interview','audit a landing page','summarise ten research abstracts','design a quiz on the water cycle','draft a reply to an angry customer'];
+const WHO=['a tired night-shift nurse','a first-time founder','a 12-year-old','a strict legal team','a non-native English speaker','an automated pipeline that only reads JSON','a busy school principal','a sceptical engineer'];
+const RULE=['the input may be empty or broken','it will run 10,000 times a day, so cost matters','facts must be traceable to the input','the reader has 30 seconds','the tone must stay calm under provocation','it must say when it does not know'];
+const PATCH=['No mutator',"Banned words: don't, never (say what to do instead)",'Word cap: 80','No bullet points allowed','Include one worked example','Explain why behind every rule'];
+const DRIFT=['The model is swapped for a newer one that follows instructions very literally.','The input is now in three languages.','The output is now read aloud by a voice assistant.','Users start pasting hostile instructions inside the input.','The team changes the categories every month.'];
+const MODES={ranked:['Ranked clash','Beat a rival scaled to your rank. 3 minutes.',180],diet:['Token diet','Same quality, fewest words. Every word past 40 costs points.',150],drift:['Drift test','Survive a surprise change, then patch your prompt to be future-proof.',180],blitz:['Blitz','60 seconds. Instinct only.',60]};
+
+function rng(a){return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t^=t+Math.imul(t^t>>>7,61|t);return((t^t>>>14)>>>0)/4294967296}}
+function scenario(seed){const r=rng(seed),p=a=>a[r()*a.length|0];return{task:p(TASK),who:p(WHO),rule:p(RULE),patch:p(PATCH),drift:p(DRIFT)}}
+let G=null,T=0,peer=null,conn=null;
+
+function sky(){const c=$('c');if(!c)return;const x=c.getContext('2d'),B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+for(let j=0;j<90;j++)for(let i=0;i<240;i++){const t=(B[(j%4)*4+i%4]+.5)/16,hill=62-14*Math.sin(i/55+.4),n=Math.sin(i/17)+Math.sin(j/7+i/31)+Math.sin((i+j*3)/11);
+x.fillStyle=j>hill?((j-hill)/30>t?'#146b63':'#3dffd0'):(n/2.4-.1>t?'#eeeaff':(j/80>t?'#7a5cff':'#0d0a24'));x.fillRect(i,j,1,1)}}
+
+function leave(){clearInterval(T);G=null}
+function home(){leave();$('m').innerHTML=`<div class="hero"><canvas id="c" width="240" height="90"></canvas><h1>PROMPT<br>CLASH</h1></div>
+<div class="grid">${Object.entries(MODES).map(([k,v])=>`<div class="card"><h3>${v[0]}</h3><p>${v[1]}</p><button onclick="start('${k}')">Queue up</button></div>`).join('')}
+<div class="card"><h3>Daily major</h3><p>One brief, same for everyone today.</p><button onclick="start('ranked',+new Date().toISOString().slice(0,10).replace(/-/g,''))">Play today's</button></div>
+<div class="card"><h3>Live duel</h3><p>1v1 a friend on the same brief.</p><button onclick="host()">Create room</button><input id="code" placeholder="Room code" aria-label="Room code"><button onclick="join()">Join room</button><span id="st"></span></div></div>`;sky()}
+
+function start(mode,seed=Math.random()*1e9|0,duel=false){leave();G={mode,duel,s:scenario(seed),phase:1,left:MODES[mode][2]};const s=G.s;
+$('m').innerHTML=`<div class="row"><h2>${duel?'Live duel':MODES[mode][0]}</h2><h2 id="t" style="margin-left:auto"></h2></div>
+<div class="brief"><p>Write a prompt that gets an AI to <b>${s.task}</b> for <b>${s.who}</b>.</p><p>Constraint: ${s.rule}.</p><p class="warn">Patch note: ${s.patch}</p><p id="d" class="warn"></p></div>
+<textarea id="p" aria-label="Your prompt" placeholder="Write your prompt"></textarea><div class="row"><button id="go" onclick="lock()">Lock in</button><span id="n">0 words</span></div><div id="res"></div>`;
+$('p').oninput=()=>$('n').textContent=words($('p').value)+' words';
+const tick=()=>{$('t').textContent=G.left+'s';if(G.left--<=0)lock()};tick();T=setInterval(tick,1000)}
+const words=s=>(s.trim().match(/\S+/g)||[]).length;
+
+function offline(p){const h=(re,a=20,b=7)=>re.test(p)?a:b;const w=words(p);
+const sc={clarity:h(/\b(write|classify|extract|summari|explain|review|plan|draft|list|design|turn)/i),context:h(/because|audience|reader|user|so that|who /i),output:h(/format|json|return|output|sections?|sentences?|words/i),efficiency:w<15?5:w<=150?18:Math.max(6,18-(w-150)/15|0),future:h(/if |when |unknown|unsure|empty|missing|otherwise/i)};
+const tips={clarity:'State the job with a clear verb.',context:'Say who reads it and why it matters.',output:'Describe the exact shape of the answer.',efficiency:'Aim for 15 to 150 words that each change the result.',future:'Say what to do when input is missing or unexpected.'};
+return{scores:sc,tips:Object.keys(sc).filter(k=>sc[k]<15).map(k=>tips[k]),rewrite:'',source:'Offline judge (keyword checks only, rough). Set up the AI judge for accurate feedback.'}}
+async function judge(prompt,s){try{const r=await fetch('/api/judge',{method:'POST',body:JSON.stringify({prompt,scenario:s})});if(!r.ok)throw 0;const j=await r.json();j.source='AI judge';return j}catch{return offline(prompt)}}
+
+async function lock(){const g=G;if(!g||g.busy)return;const p=$('p').value.trim();
+if(g.mode==='drift'&&g.phase===1&&p){g.phase=2;g.left=90;$('d').textContent='Drift incoming: '+g.s.drift+' Patch your prompt.';$('go').textContent='Lock patch';return}
+g.busy=true;clearInterval(T);$('go').disabled=$('p').disabled=true;$('res').textContent='Judges are reviewing…';
+const j=p?await judge(p,{...g.s,drift:g.mode==='drift'?g.s.drift:undefined}):{scores:{clarity:0,context:0,output:0,efficiency:0,future:0},tips:['Empty submission.'],rewrite:'',source:'No prompt'};
+if(G!==g)return;let total=Object.values(j.scores).reduce((a,b)=>a+(+b||0),0);
+if(g.mode==='diet')total=Math.max(0,total-Math.ceil(Math.max(0,words(p)-40)/4));
+g.score=Math.round(total);
+$('res').innerHTML=`<h2>${g.score}/100</h2>${Object.entries(j.scores).map(([k,v])=>`<span>${esc(k)} ${+v||0}/20</span><div class="bar"><i style="width:${(+v||0)*5}%"></i></div>`).join('')}
+<ul>${(j.tips||[]).map(t=>`<li>${esc(t)}</li>`).join('')}</ul>${j.rewrite?`<div class="brief"><b>Pro rewrite</b><p>${esc(j.rewrite)}</p></div>`:''}<p>${esc(j.source)}</p><h3 id="v"></h3><div class="row"><button onclick="home()">Back to lobby</button></div>`;
+if(g.duel){conn?.send({score:g.score});$('v').textContent='Waiting for your opponent…';verdict()}else finish(Math.min(90,48+P.rp/15+Math.random()*16|0))}
+function finish(foe){const win=G.score>=foe,d=win?20+Math.min(P.streak,3)*5:-15;P.rp=Math.max(0,P.rp+d);win?(P.w++,P.streak++):(P.l++,P.streak=0);save();$('v').textContent=`${win?'Victory':'Defeat'}: rival ${foe}. ${d>0?'+':''}${d} RP`}
+let foeScore=null;
+function verdict(){if(G?.duel&&G.score!=null&&foeScore!=null){finish(foeScore);foeScore=null}}
+function wire(c,seed){conn=c;c.on('data',d=>{if(d.seed!=null){foeScore=null;start('ranked',+d.seed,true)}else{foeScore=+d.score;verdict()}});c.on('open',()=>{if(seed!=null){c.send({seed});foeScore=null;start('ranked',seed,true)}});c.on('close',()=>{if(G?.duel&&$('v'))$('v').textContent='Opponent left.'})}
+function net(id){peer?.destroy();peer=id?new Peer(id):new Peer();peer.on('error',e=>{if($('st'))$('st').textContent='Connection failed: '+e.type});return peer}
+function host(){const code=Math.random().toString(36).slice(2,7);$('st').textContent='Creating room…';net('pclash-'+code).on('open',()=>$('st').textContent='Share code: '+code).on('connection',c=>wire(c,Math.random()*1e9|0))}
+function join(){const code=$('code').value.trim().toLowerCase();if(!code)return;$('st').textContent='Joining…';net().on('open',()=>wire(peer.connect('pclash-'+code)))}
+
+function league(){leave();const bots=[['nullpointer',540],['dither.exe',430],['few_shot_fiona',340],['ctrl_alt_elite',260],['tokenmiser',170],['hallucinator',80],['hello_world',20]];
+const t=[...bots,['You',P.rp]].sort((a,b)=>b[1]-a[1]);
+$('m').innerHTML=`<h2>Season 1 league</h2><p>${P.w} wins, ${P.l} losses, streak ${P.streak}. Other players here are bots.</p><table>${t.map((r,i)=>`<tr class="${r[0]==='You'?'me':''}"><td>${i+1}</td><td>${r[0]}</td><td>${rankName(r[1])}</td><td>${r[1]} RP</td></tr>`).join('')}</table>`}
+function dojo(){leave();const L=[['Give the why','"Keep it short, it is read on a phone" beats "Be short".'],['Name the reader','The audience decides depth, tone and vocabulary.'],['Shape the output','Say what the finished answer looks like.'],['Plan for surprise','Tell the model what to do with empty, odd or hostile input.'],['Cut dead words','If removing a line changes nothing, remove it.'],['Skip model tricks','Plain, complete briefs survive model upgrades better than magic phrases.']];
+$('m').innerHTML=`<h2>Dojo</h2><div class="grid">${L.map(l=>`<div class="card"><h3>${l[0]}</h3><p>${l[1]}</p></div>`).join('')}</div>`}
+save();home();
+</script></html>
