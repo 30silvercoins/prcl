@@ -7,3 +7,5 @@ alter table profiles enable row level security;
 create policy "read all" on profiles for select using (true);
 create policy "create own" on profiles for insert with check (auth.uid() = id);
 create policy "update own" on profiles for update using (auth.uid() = id);
+grant select on profiles to anon, authenticated;
+grant insert, update on profiles to authenticated;
