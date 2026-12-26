@@ -1,7 +1,23 @@
 import { createClient } from '@supabase/supabase-js';
 import { randomInt } from 'node:crypto';
 
-const db = createClient(process.env.SUPABASE_URL, process.env.SUPABASE_SECRET_KEY, { auth: { persistSession: false } });
+const URL_ = process.env.SUPABASE_URL || process.env.NEXT_PUBLIC_SUPABASE_URL || 'https://itsnhxyfobrluoupmvyt.supabase.co';
+const SECRET = process.env.SUPABASE_SECRET_KEY || process.env.SUPABASE_SERVICE_ROLE_KEY;
+let db, setupError;
+try { db = createClient(URL_, SECRET, { auth: { persistSession: false } }); } catch (e) { setupError = e.message; }
+
+// Open /api/game in a browser to see what is wrong with the setup.
+async function health() {
+  const problems = [];
+  if (!SECRET) problems.push('SUPABASE_SECRET_KEY is not set in Vercel');
+  else if (!db) problems.push('Supabase client failed: ' + setupError);
+  else {
+    const { error } = await db.from('matches').select('id').limit(1);
+    if (error) problems.push('Database check failed (is fairplay.sql run, and is the key the sb_secret one?): ' + error.message);
+  }
+  if (!process.env.GEMINI_API_KEY) problems.push('GEMINI_API_KEY is not set in Vercel');
+  return problems;
+}
 const pick = a => a[randomInt(a.length)];
 const TASKS = `triage a flood of support tickets|turn a meeting transcript into decisions|review a pull request|plan a week of meals|explain compound interest|extract data from scanned invoices|write release notes|coach someone for a job interview|audit a landing page|summarise ten research abstracts|design a quiz on the water cycle|reply to an angry customer|debug a failing nightly build|plan a three-day city trip|translate a safety manual|draft a tenancy complaint letter|turn survey comments into themes|write a product description|build a study schedule for finals|moderate a community forum|compare three phone plans|write SQL from a plain question|create onboarding steps for a new hire|fact-check a viral claim|name a new coffee brand|plan a beginner running programme|rewrite a legal clause in plain words|generate test cases for a login form|script a two-minute explainer video|sort an inbox by urgency|write an incident postmortem|tutor a student through fractions|turn a recipe into a shopping list|prepare a negotiation for a salary raise|label photos for a wildlife archive|draft a grant application summary|plan a charity fundraiser|convert messy addresses into one format|review a CV for a design role|write error messages for a banking app|run a tabletop game for four players|forecast next month's bakery orders|answer questions from a museum visitor|refactor a long function|create a packing list for a trek|summarise a phone call for a doctor's clinic|write interview questions for user research|help settle a flatmate chore rota`.split('|');
 const WHO = ['a tired night-shift nurse', 'a first-time founder', 'a school principal', 'a strict legal team', 'a pipeline that only reads JSON', 'a sceptical engineer', 'a retired teacher', 'a non-native English speaker', 'a busy shop owner', 'a university fresher'];
@@ -93,7 +109,9 @@ async function view(m, uid) {
 
 export default async function handler(req, res) {
   const fail = (code, error) => res.status(code).json({ error });
+  if (req.method === 'GET') { const problems = await health(); return res.status(200).json({ ok: !problems.length, problems }); }
   if (req.method !== 'POST') return fail(405, 'POST only');
+  if (!db || !process.env.GEMINI_API_KEY) return fail(500, (await health()).join('. '));
   const { data: auth } = await db.auth.getUser((req.headers.authorization || '').slice(7));
   const uid = auth?.user?.id;
   if (!uid) return fail(401, 'Please sign in again');
