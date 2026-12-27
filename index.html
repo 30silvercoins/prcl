@@ -1,7 +1,7 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt Imperium</title>
 <link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Alegreya+Sans+SC:wght@900&display=swap" rel="stylesheet"><link rel="stylesheet" href="theme.css">
 <link rel="icon" href="favicon.png" type="image/png">
-<div id="bg" role="img" aria-label="Pixel art colosseum at sunset with laurel banners, holo screens and airships"><div><img src="arena.jpg" alt=""><canvas id="fx"></canvas></div></div><main id="m"></main>
+<div id="bg" role="img" aria-label="Pixel art colosseum at sunset with laurel banners, holo screens and airships"><img src="arena.jpg" alt=""></div><main id="m"></main>
 <script src="theme.js"></script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -18,7 +18,7 @@ r.onend=()=>{clearInterval(id);rec=null;c.hidden=true;if($('mic'))$('mic').textC
 let U=null,M=null,ch=null,timer=0;
 function show(h){document.body.dataset.w='Arena';$('m').innerHTML=h;}
 function quit(){arena(false);clearInterval(timer);clearTimeout(poll);rec?.stop();if(M?.status==='waiting')api({action:'leave',id:M.id}).catch(()=>{});if(ch){sb.removeChannel(ch);ch=null}M=null}
-function intro(){document.body.className='intro';show(`<div><img class="logo" src="${laurel()}" alt="Prompt Imperium crest"><h1>PROMPT<br>IMPERIUM</h1></div><button onclick="enter()">Enter the arena</button><span class="build">Build 24</span>`)}
+function intro(){document.body.className='intro';show(`<div><img class="logo" src="${laurel()}" alt="Prompt Imperium crest"><h1>PROMPT<br>IMPERIUM</h1></div><button onclick="enter()">Enter the arena</button><span class="build">Build 25</span>`)}
 function enter(){document.body.className='';if(U)return lobby();show(`<div class="panel center" style="max-width:420px;margin:8vh auto">${icon(2,90)}<h2>Claim your name</h2><input id="u" placeholder="Username" maxlength="16" aria-label="Username"><input id="pw" type="password" placeholder="Password (6 or more)" aria-label="Password"><p><button onclick="auth(1)">Create account</button></p><br><p><button onclick="auth()">Sign in</button></p><p id="e">${sb?'':'Preview mode: add your Supabase keys to config.js for real accounts and duels.'}</p></div>`)}
 async function auth(isNew){const name=$('u').value.trim(),pw=$('pw').value;if(!/^\w{3,16}$/.test(name))return $('e').textContent='Use 3 to 16 letters, numbers or underscores.';
 if(!sb){U={id:'local',username:name,rp:0,wins:0,losses:0};return lobby()}

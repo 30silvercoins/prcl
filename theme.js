@@ -6,19 +6,8 @@ const tone=(g,x,y,pal,v)=>{const t=Math.max(0,Math.min(.999,v))*(pal.length-1),i
 const mix=(a,b,t)=>'#'+[1,3,5].map(k=>Math.round(parseInt(a.slice(k,k+2),16)*(1-t)+parseInt(b.slice(k,k+2),16)*t).toString(16).padStart(2,'0')).join('');
 let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
-// The arena painting, with live embers, a pulsing beam and flickering holo screens on top.
-function backdrop(){const box=$('bg'),sc=box.firstElementChild,c=$('fx'),g=c.getContext('2d'),W=418,H=235,still=matchMedia('(prefers-reduced-motion:reduce)').matches;c.width=W;c.height=H;
-let mx=0,cur=0,t=0;const fit=()=>{const k=Math.max(innerWidth/1671,innerHeight/941)*1.03,w=1671*k,h=941*k;sc.style.cssText=`width:${w}px;height:${h}px;left:${Math.min(0,Math.max(innerWidth-w,innerWidth/2-w*.6))+cur}px;top:${(innerHeight-h)/2}px`};
-addEventListener('resize',fit);addEventListener('pointermove',e=>mx=e.clientX/innerWidth*2-1);
-const screens=[[222,137,46,32],[192,315,56,44],[546,336,58,92],[600,366,82,68],[307,532,80,64],[862,700,58,46],[1388,464,74,72],[878,488,44,26]];
-const embers=Array.from({length:70},()=>({x:Math.random()*W,y:Math.random()*H,v:.15+Math.random()*.5,p:Math.random()*7}));
-const draw=()=>{t++;g.clearRect(0,0,W,H);const a=.2+.12*Math.sin(t/7);
-g.fillStyle=`rgba(190,170,255,${a})`;g.fillRect(256,0,6,124);g.fillStyle=`rgba(255,255,255,${a+.15})`;g.fillRect(258,0,2,124);
-for(let i=0;i<9;i++){g.fillStyle='#e8ddff';g.fillRect(256+(i*7)%7,(i*31-t*2+9000)%124,1,3)}
-screens.forEach(([x,y,w,h],i)=>{g.fillStyle=`rgba(170,210,255,${.05+.07*Math.max(0,Math.sin(t/5+i*2))})`;g.fillRect(x/4,y/4,w/4,h/4);g.fillStyle='rgba(220,240,255,.35)';g.fillRect(x/4+1,y/4+(t+i*9)%(h/4|0),w/4-2,1)});
-for(const e of embers){e.y-=e.v;if(e.y<0){e.y=H;e.x=Math.random()*W}g.fillStyle=e.v>.45?'#ffd27a':'#ff7a3d';g.globalAlpha=.35+.6*e.y/H;g.fillRect(e.x+Math.sin(t/12+e.p)*3|0,e.y|0,1,e.v>.55?2:1)}g.globalAlpha=1;
-if(!still){cur+=(-mx*innerWidth*.012-cur)*.1;fit()}};
-fit();draw();still||setInterval(()=>document.hidden||draw(),70);frames()}
+// The arena painting is shown still; CSS sizes it.
+function backdrop(){frames()}
 
 // Logo: a slim laurel around a plain three-point crown, 128 x 128.
 function laurel(){const N=128,px=Array(N*N),set=(x,y,c)=>{x=Math.round(x);y=Math.round(y);if(x>=0&&y>=0&&x<N&&y<N)px[y*N+x]=c};
