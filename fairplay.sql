@@ -1,11 +1,12 @@
--- Run once, after supabase.sql
+-- Run after supabase.sql. Safe to run again.
 drop policy if exists "update own" on profiles;
 drop policy if exists "create own" on profiles;
 create policy "create own" on profiles for insert with check (auth.uid() = id and rp = 0 and wins = 0 and losses = 0);
 revoke update on profiles from anon, authenticated;
-update profiles set rp = 0, wins = 0, losses = 0; -- old scores were editable by players
+-- Reset old, player-editable scores on the first run only
+do $$ begin if to_regclass('public.matches') is null then update profiles set rp = 0, wins = 0, losses = 0 where true; end if; end $$;
 
-create table matches (
+create table if not exists matches (
   id uuid primary key default gen_random_uuid(),
   a uuid not null references profiles, b uuid references profiles,
   ranked boolean not null, code text, brief jsonb not null,
@@ -15,7 +16,7 @@ create table matches (
 );
 alter table matches enable row level security;
 
-create function enter_match(uid uuid, is_ranked boolean, room text, new_brief jsonb) returns uuid language plpgsql as $$
+create or replace function enter_match(uid uuid, is_ranked boolean, room text, new_brief jsonb) returns uuid language plpgsql as $$
 declare m uuid; mine int;
 begin
   perform pg_advisory_xact_lock(7);
@@ -38,7 +39,7 @@ begin
   return m;
 end $$;
 
-create function settle(m uuid, sa int, sb int, report jsonb) returns void language plpgsql as $$
+create or replace function settle(m uuid, sa int, sb int, report jsonb) returns void language plpgsql as $$
 declare x matches; ra int; rb int; s numeric; d int := 0; n int;
 begin
   select * into x from matches where id = m and status = 'judging' for update;
@@ -59,3 +60,8 @@ revoke execute on function enter_match(uuid, boolean, text, jsonb), settle(uuid,
 grant execute on function enter_match(uuid, boolean, text, jsonb), settle(uuid, int, int, jsonb) to service_role;
 grant all on matches to service_role;
 grant select, update on profiles to service_role;
+-- Keep matchmaking fast as the table grows
+create index if not exists matches_waiting on matches (ranked, created) where status = 'waiting';
+create index if not exists matches_a on matches (a, created desc);
+create index if not exists matches_b on matches (b, created desc);
+notify pgrst, 'reload schema';

@@ -1,108 +1,13 @@
 <!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Prompt Imperium</title>
-<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@500;700&family=Barlow+Condensed:ital,wght@1,800;1,900&display=swap" rel="stylesheet"><style>
-:root{--ink:#0b090d;--gold:#f0bc4c;--ivory:#f6efdf;--wine:#4a0d1c;--cut:polygon(16px 0,100% 0,100% calc(100% - 16px),calc(100% - 16px) 100%,0 100%,0 16px)}
-*{box-sizing:border-box;margin:0}body{min-height:100vh;background:var(--ink);color:var(--ivory);font:500 18px/1.5 Barlow,sans-serif}
-h1{font-weight:900}h2{font-size:2.1rem;font-weight:800;margin-bottom:8px}h3{font-size:1.5rem;font-weight:800}
-#bg{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 25%;z-index:-1;opacity:.35}.intro #bg{opacity:1}.match #bg{opacity:.3}
-#fx{display:none;position:fixed;inset:0;width:100%;height:100%;z-index:-1;opacity:.45;image-rendering:pixelated;pointer-events:none}.match #fx{display:block}
-.intro::after{content:"";position:fixed;inset:0;z-index:-1;background:linear-gradient(20deg,#0b090d 8%,transparent 52%)}
-main{max-width:1060px;margin:auto;padding:24px}
-.intro main{min-height:100vh;max-width:none;display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:28px;padding:7vh 6vw}.intro h1{font-size:clamp(3.2rem,7vw,7rem);line-height:.88;text-shadow:0 6px 28px #000}
-nav{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:28px;padding-bottom:14px;border-bottom:2px solid var(--gold)}nav .me{margin-right:auto;display:flex;gap:12px;align-items:center}
-.panel{position:relative;padding:28px;margin-bottom:22px;clip-path:var(--cut);background:radial-gradient(260px at var(--x,50%) var(--y,-40%),#f0bc4c26,transparent),#15101aee;border-top:3px solid var(--gold)}
-.red{background:radial-gradient(260px at var(--x,50%) var(--y,-40%),#ffd57433,transparent),linear-gradient(160deg,#6d1429f0,#1c0910f5)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:22px;perspective:900px}
-input,textarea{width:100%;padding:14px;margin:8px 0;background:var(--ivory);color:var(--ink);border:0;border-bottom:4px solid var(--gold);font:inherit}textarea{min-height:230px}
-.center{text-align:center}.bar{height:12px;background:#0008;margin-bottom:10px}.bar i{display:block;height:100%;background:var(--gold);transition:width 1s linear}
-table{width:100%;border-collapse:collapse;text-align:left}td{padding:8px;border-bottom:1px solid #f0bc4c33}
-</style>
-<style>
-body:not(.intro)::before{content:attr(data-w);position:fixed;right:-2vw;bottom:-4vw;z-index:-1;font:italic 900 28vw/1 'Barlow Condensed';text-transform:uppercase;color:transparent;-webkit-text-stroke:2px #f6efdf1c}
-.ladder{display:flex;align-items:flex-end;gap:8px;overflow-x:auto;padding:40px 4px 8px;margin-bottom:36px}
-.step{flex:1 0 148px;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center}
-.step>div{width:100%;min-height:170px;padding:14px 10px;border-top:4px solid var(--c);background:linear-gradient(color-mix(in srgb,var(--c) 28%,#120d14),#120d14 75%);font-size:15px;line-height:1.35}
-.step:nth-child(2)>div{min-height:188px}.step:nth-child(3)>div{min-height:206px}.step:nth-child(4)>div{min-height:224px}.step:nth-child(5)>div{min-height:242px}.step:nth-child(6)>div{min-height:260px}
-.here>div{outline:2px solid var(--ivory)}.step em,.step b{color:var(--c);display:block}
-.row{display:grid;grid-template-columns:48px 64px 1fr auto 90px;align-items:center;gap:12px;padding:8px 18px;margin-bottom:6px;background:linear-gradient(90deg,color-mix(in srgb,var(--c) 34%,#120d14),#120d14f0 55%);clip-path:var(--cut)}
-.vs{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center}.vs h1{font-size:4.5rem;color:var(--gold)}
-</style><style>
-.em{display:inline-block;position:relative;transform-style:preserve-3d;vertical-align:middle;animation:sway 6s ease-in-out infinite}.em svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.em::after{content:"";position:absolute;inset:-4%;background:radial-gradient(var(--g,transparent),transparent 70%);opacity:.35;transform:translateZ(-60px)}.flat{animation:none}.flat::after{display:none}
-@keyframes sway{0%,100%{transform:perspective(700px) rotateY(-22deg) rotateX(4deg)}50%{transform:perspective(700px) rotateY(22deg) rotateX(-3deg)}}
-@media(prefers-reduced-motion:reduce){.em{animation:none}}
-
-
-
-
-
-.step>div{box-shadow:0 14px 0 color-mix(in srgb,var(--c) 30%,#000),0 26px 24px #000a;position:relative;margin-bottom:20px}
-.step>div::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:18px;background:linear-gradient(#ffffff05,color-mix(in srgb,var(--c) 60%,#120d14));clip-path:polygon(12% 0,88% 0,100% 100%,0 100%)}
-.ladder{gap:14px}
-</style><style>[hidden]{display:none!important}.match textarea{min-height:170px}</style><style>.em{animation:none!important;transform:none}.em::after{inset:0;opacity:.3}
-.ladder{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));align-items:stretch;padding-top:12px}.step .em{margin-bottom:8px}.step>div,.step:nth-child(n)>div{flex:1;min-height:180px;margin-bottom:16px}.step>div::before{display:none}
-.row{grid-template-columns:40px 56px 1fr 90px 100px}.row span,.row h3:last-child{text-align:right}.row h2,.row h3{margin:0}
-.grid>.panel{display:flex;flex-direction:column;align-items:center}.grid>.panel>br{display:none}.grid>.panel>p{margin-bottom:22px}
-.join{display:flex;gap:8px;width:100%;align-items:center;margin-top:8px}.join input{margin:0 0 8px;min-width:0;height:58px}</style><style>
-button,nav button{display:inline-flex;align-items:center;justify-content:center;height:52px;min-width:180px;margin:0 4px 6px;padding:0 28px;font-size:20px;font-weight:900;letter-spacing:.04em;cursor:pointer;color:#ffe9b0;background:linear-gradient(#3a1520,#220a12);border:2px solid #e0a93a;border-radius:6px;box-shadow:inset 0 1px 0 #fff3,0 5px 0 #5a3a0c,0 10px 16px #0009}
-button.main,.intro button{color:#2a1600;background:linear-gradient(#fff1b8,#ffcf55 48%,#e9a62c 52%,#f6bd45)}
-button:hover{filter:brightness(1.15)}button:active{translate:0 4px;box-shadow:0 1px 0 #5a3a0c}button:focus-visible{outline:3px solid #fff;outline-offset:3px}button:disabled{filter:grayscale(.8);cursor:default}
-nav button{min-width:120px}.intro button{height:64px;min-width:300px;font-size:26px}.join button{min-width:0;flex:none;height:52px}.join input{height:52px}.grid>.red>button{margin-top:auto}
-.ladder{align-items:end}.ladder .step{justify-content:flex-end}.ladder .step>div{flex:none;margin-bottom:16px}.ladder .step>div::before{display:block}.ladder .step .em{margin-bottom:12px}
-.ladder .step:nth-child(1)>div{min-height:130px}.ladder .step:nth-child(2)>div{min-height:158px}.ladder .step:nth-child(3)>div{min-height:186px}.ladder .step:nth-child(4)>div{min-height:214px}.ladder .step:nth-child(5)>div{min-height:242px}.ladder .step:nth-child(6)>div{min-height:270px}
-</style><style>h1,h2,h3,button{font-family:'Barlow Condensed',sans-serif;font-style:italic;text-transform:uppercase;line-height:1.05}</style><style>#e{margin-bottom:12px}</style><style>
-#fx{opacity:.14!important;-webkit-mask:linear-gradient(transparent 45%,#000);mask:linear-gradient(transparent 45%,#000)}
-.mm{min-height:calc(100vh - 48px);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:14px}.mm h2{font-size:clamp(2rem,5vw,3.6rem);margin:0}
-#mt{font:italic 900 34px 'Barlow Condensed',sans-serif;color:#f0bc4c;font-variant-numeric:tabular-nums;min-height:40px}
-.mmrow{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:100%;margin:18px 0}
-.fighter{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}.fighter h3{margin:0}.fighter span{opacity:.75;min-height:27px}
-.fighter i{display:grid;place-items:center;width:170px;height:170px;font:italic 900 90px 'Barlow Condensed',sans-serif;color:#f0bc4c88;border:2px dashed #f0bc4c66;border-radius:50%}.fighter i.code{font-size:44px;color:#f6efdf;border-style:solid;user-select:all}
-.ring{position:relative;display:grid;place-items:center;width:120px;height:120px}.ring b{font:italic 900 52px 'Barlow Condensed',sans-serif;color:#f0bc4c}
-.ring::before,.ring::after{content:"";position:absolute;inset:0;border:2px solid #f0bc4c;border-radius:50%;animation:ping 2s ease-out infinite}.ring::after{animation-delay:1s}
-@keyframes ping{from{transform:scale(.6);opacity:1}to{transform:scale(1.5);opacity:0}}
-.down .ring::before,.down .ring::after{display:none}.down .ring b,.down #wt{color:#ff7a8a}
-#acts{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-@media(max-width:640px){.mmrow{grid-template-columns:1fr;justify-items:center;gap:16px}}
-@media(prefers-reduced-motion:reduce){.ring::before,.ring::after{animation:none}}
-.build{position:fixed;right:14px;bottom:10px;font-size:13px;opacity:.6}
-</style><link rel="icon" href="favicon.svg" type="image/svg+xml">
-<img id="bg" src="bg.jpg" alt="An emperor saluting his legions"><canvas id="fx" aria-hidden="true"></canvas><main id="m"></main>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Alegreya+Sans:wght@500;700&family=Alegreya+Sans+SC:wght@900&display=swap" rel="stylesheet"><link rel="stylesheet" href="theme.css">
+<link rel="icon" href="favicon.png" type="image/png">
+<div id="bg" role="img" aria-label="Pixel art colosseum at sunset with laurel banners, holo screens and airships"><div><img src="arena.jpg" alt=""><canvas id="fx"></canvas></div></div><main id="m"></main>
+<script src="theme.js"></script><script src="config.js"></script><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const sb=CFG.url&&window.supabase?supabase.createClient(CFG.url,CFG.key):null;
 const TIERS=[['Legionary','#b9774a',0],['Centurion','#aeb9c6',200],['Tribune','#d9a441',400],['Legate','#3fae8e',600],['Consul','#8a75e0',800],['Imperator','#d63d55',1000]];
 const tier=rp=>TIERS.reduce((a,t,i)=>rp>=t[2]?i:a,0);
-const FRAME=['M100 40C82 46 64 46 50 42C46 90 56 138 100 166Z','M100 36L64 44L42 30C40 92 52 138 100 172Z','M100 22L48 52V118L100 178Z','M100 16L70 44L46 52L54 112L100 180Z','M100 20C90 34 72 40 44 36C50 56 46 66 38 72C46 112 66 150 100 182Z','M100 34L76 46L38 38L50 70L36 84C46 130 68 158 100 188Z'];
-const WING=['','','','M58 64C36 62 18 48 10 26C8 60 18 80 34 88L22 92C32 108 46 114 62 112Z','M56 56C32 54 14 38 6 10C0 44 6 66 20 78L6 80C12 98 24 108 38 112L28 118C40 132 56 134 72 128Z','M58 52C34 48 14 30 4 0C-8 38-4 64 14 80L-4 84C2 104 16 114 32 118L16 128C28 142 46 146 62 140L52 156C68 158 80 150 86 140Z'];
-const EMB=['M100 52L89 70L92 120H74V132H94V148L88 156L100 166Z','',
-'M100 60C82 60 70 70 70 86L68 130L84 144L100 152Z',
-'M100 56L70 94L100 154Z',
-'M100 58C93 58 89 65 90 74L94 82C80 80 64 72 56 58C55 78 62 86 72 90C64 93 60 91 55 88C59 101 70 107 80 106C74 111 69 112 65 110C73 122 84 122 93 116L88 142L96 136L100 150Z',
-'M100 56L88 92L64 68L73 128H100ZM100 133H74V150H100Z'];
-function icon(i,s){const c=TIERS[i][1],flip=x=>x+`<g transform="matrix(-1 0 0 1 200 0)">${x}</g>`,P=(d,f,x='')=>`<path d="${d}" fill="${f}" ${x}/>`,big=s>=80,
-line=w=>`stroke="#0b070a" stroke-width="${w}" stroke-linejoin="round"`,G=(id,st,x2=0)=>`<linearGradient id="${id}${i}" gradientUnits="userSpaceOnUse" x1="0" y1="10" x2="${x2}" y2="185">${st.map(([o,v])=>`<stop offset="${o}" stop-color="${v}"/>`).join('')}</linearGradient>`,
-solid=(d,f,w=11)=>flip(P(d,'none',line(w)))+flip(P(d,f)),bv=x=>`<g filter="url(#v${i})">${x}</g>`,
-at=(k,x)=>`<g transform="translate(100 106) scale(${k}) translate(-100 -106)">${x}</g>`;
-const defs=`<defs>${G('m',[[0,'#fff8e6'],[.3,c],[.52,'#2b1820'],[.6,c],[.82,'#fff0d0'],[1,'#24121a']],60)}${G('b',[[.15,'#fff'],[.5,'#fff1d2'],[.62,c],[1,'#fff6e0']])}${G('f',[[0,'#07040a'],[.55,'#1d1019'],[1,c]])}<radialGradient id="j${i}" cx=".35" cy=".3" r=".8"><stop stop-color="#fff"/><stop offset=".35" stop-color="${c}"/><stop offset="1" stop-color="#1a0610"/></radialGradient><filter id="v${i}" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur in="SourceAlpha" stdDeviation="3.5" result="a"/><feSpecularLighting in="a" surfaceScale="7" specularConstant=".9" specularExponent="16" lighting-color="#fff" result="l"><feDistantLight azimuth="230" elevation="38"/></feSpecularLighting><feComposite in="l" in2="SourceAlpha" operator="in" result="k"/><feComposite in="SourceGraphic" in2="k" operator="arithmetic" k2="1" k3=".75"/></filter></defs>`;
-const sword=a=>`<g transform="translate(100 106) rotate(${a})">${P('M-8-54L0-70L8-54V22H24V33H7V46L0 54L-7 46V33H-24V22H-8Z',`url(#b${i})`,line(7)+' paint-order="stroke"')}${P('M0-64V20','none','stroke="#000" stroke-opacity=".35" stroke-width="3"')}</g>`;
-let e=i===1?sword(-38)+sword(38):solid(EMB[i],`url(#b${i})`,9);
-if(i===2)e+=flip(P('M100 96H74V106H93V134L100 138ZM76 116H81V128H76ZM84 119H89V132H84Z','#120a10'));
-if(i===3)e+=P('M100 56L70 94H100Z','#fff','opacity=".8"')+P('M100 94H130L100 154Z','#000','opacity=".45"');
-const wing=WING[i]?bv(solid(WING[i],`url(#m${i})`))+flip(P(WING[i],'none','transform="translate(62 90) scale(.66) translate(-62 -90)" stroke="#fff" stroke-opacity=".45" stroke-width="3"')):'',
-side=solid(FRAME[i],'#2a1418',11),
-tf=k=>`translate(100 106) scale(${k}) translate(-100 -106)`,two=(k,f)=>P(FRAME[i],f,`transform="${tf(k)}"`)+P(FRAME[i],f,`transform="${tf(k)} matrix(-1 0 0 1 200 0)"`),
-hole=(id,k)=>`<mask id="${id}${i}" maskUnits="userSpaceOnUse" x="-14" y="-12" width="228" height="214"><rect x="-14" y="-12" width="228" height="214" fill="#fff"/>${two(k,'#000')}</mask>`,
-cuts=`<defs>${hole('h',.8)}${hole('o',.84)}<clipPath id="c${i}">${two(.8,'#000')}</clipPath></defs>`,
-well=two(.82,`url(#f${i})`),
-rim=`<g mask="url(#h${i})">${solid(FRAME[i],'#0b070a',11)}</g>`+bv(`<g mask="url(#o${i})">${flip(P(FRAME[i],`url(#m${i})`))}</g>`);
-const svg=(x,z)=>`<svg viewBox="-14 -12 228 214" style="transform:translateZ(${z*s/200}px)">${defs}${x}</svg>`,label=`role="img" aria-label="${TIERS[i][0]} emblem"`;
-const depth=big?[12,9,6,3].map(d=>`<g transform="translate(0 ${d})">${side}</g>`).join(''):'';
-return`<span class="em" style="width:${s}px;height:${s}px" ${label}>${svg(cuts+wing+depth+well+`<g clip-path="url(#c${i})">${at(.74,bv(e))}</g>`+rim,0)}</span>`}
-const still=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
-addEventListener('pointermove',e=>{const p=e.target.closest?.('.panel'),b=e.target.closest?.('button');
-if(p){const r=p.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;p.style.setProperty('--x',x+'px');p.style.setProperty('--y',y+'px');if(window.gsap&&!still()&&p.parentElement.className==='grid')gsap.to(p,{rotationY:(x/r.width-.5)*8,rotationX:(.5-y/r.height)*8,duration:.3})}});
-addEventListener('pointerout',e=>{const t=e.target.closest?.('button,.grid>.panel');if(t&&!t.contains(e.relatedTarget)&&window.gsap)gsap.to(t,{x:0,y:0,rotationX:0,rotationY:0,duration:.4})});
-const arena=on=>{document.body.classList.toggle('match',on);$('bg').src=on?'bg.png':'bg.jpg'};
 let rec=null;
 function voice(){const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return $('e').textContent='Voice input needs Chrome or Edge.';if(rec)return rec.stop();
 const c=$('gm'),g=c.getContext('2d'),r=rec=new SR();let t=0;r.continuous=true;r.lang='en-IN';c.hidden=false;$('mic').textContent='Stop listening';
@@ -110,12 +15,10 @@ r.onresult=e=>{const p=$('p');if(!p)return;for(let i=e.resultIndex;i<e.results.l
 r.onerror=()=>{if($('e'))$('e').textContent='The microphone is unavailable.'};
 const id=setInterval(()=>{t+=.08;g.clearRect(0,0,480,80);g.font='10px monospace';g.fillStyle='#f3d78a';for(let x=0;x<80;x++){const d=(x*6-240-30*Math.sin(t))/100,hi=Math.exp(-d*d)*(50+20*Math.sin(t*8+x/6));for(let y=0;y<hi;y+=8){g.globalAlpha=1-y/90;g.fillText(".,:;=+*#%&8@"[Math.min(11,(hi-y)/6+Math.random()*3|0)],x*6,78-y)}}},80);
 r.onend=()=>{clearInterval(id);rec=null;c.hidden=true;if($('mic'))$('mic').textContent='Speak your prompt'};r.start()}
-function backdrop(){const c=$('fx'),g=c.getContext('2d'),W=c.width=320,H=c.height=180,im=g.createImageData(W,H),B=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];let t=0;
-const draw=()=>{if(!document.body.classList.contains('match'))return;t+=.05;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const v=(.5+.5*Math.sin(x/22+2*Math.sin(y/13+t)+t))*(y/H)**2;im.data.set([216,160,48,v>(B[(y&3)*4+(x&3)]+.5)/16?255:0],(y*W+x)*4)}g.putImageData(im,0,0)};draw();matchMedia('(prefers-reduced-motion:reduce)').matches||setInterval(draw,90)}
 let U=null,M=null,ch=null,timer=0;
-function show(h){document.body.dataset.w='Arena';$('m').innerHTML=h;window.gsap&&!matchMedia('(prefers-reduced-motion:reduce)').matches&&gsap.from('#m>*',{y:20,opacity:0,duration:.5,stagger:.1,clearProps:'all'})}
-function quit(){arena(false);clearInterval(timer);clearTimeout(poll);rec?.stop();if(M?.status==='waiting')api({action:'leave'}).catch(()=>{});if(ch){sb.removeChannel(ch);ch=null}M=null}
-function intro(){document.body.className='intro';show(`<div>${icon(5,96)}<h1>PROMPT<br>IMPERIUM</h1></div><button onclick="enter()">Enter the arena</button><span class="build">Build 12</span>`)}
+function show(h){document.body.dataset.w='Arena';$('m').innerHTML=h;}
+function quit(){arena(false);clearInterval(timer);clearTimeout(poll);rec?.stop();if(M?.status==='waiting')api({action:'leave',id:M.id}).catch(()=>{});if(ch){sb.removeChannel(ch);ch=null}M=null}
+function intro(){document.body.className='intro';show(`<div><img class="logo" src="${laurel()}" alt="Prompt Imperium crest"><h1>PROMPT<br>IMPERIUM</h1></div><button onclick="enter()">Enter the arena</button><span class="build">Build 24</span>`)}
 function enter(){document.body.className='';if(U)return lobby();show(`<div class="panel center" style="max-width:420px;margin:8vh auto">${icon(2,90)}<h2>Claim your name</h2><input id="u" placeholder="Username" maxlength="16" aria-label="Username"><input id="pw" type="password" placeholder="Password (6 or more)" aria-label="Password"><p><button onclick="auth(1)">Create account</button></p><br><p><button onclick="auth()">Sign in</button></p><p id="e">${sb?'':'Preview mode: add your Supabase keys to config.js for real accounts and duels.'}</p></div>`)}
 async function auth(isNew){const name=$('u').value.trim(),pw=$('pw').value;if(!/^\w{3,16}$/.test(name))return $('e').textContent='Use 3 to 16 letters, numbers or underscores.';
 if(!sb){U={id:'local',username:name,rp:0,wins:0,losses:0};return lobby()}
@@ -129,18 +32,20 @@ function lobby(){quit();show(nav()+`<div class="grid"><section class="panel red 
 <section class="panel center">${icon(1,170)}<h2>Friend duel</h2><p>A private match. No rank at stake.</p><button onclick="start({action:'create'})">Create room</button><div class="join"><input id="code" placeholder="Room code" aria-label="Room code"><button onclick="const c=$('code').value.trim().toLowerCase();c&&start({action:'join',code:c})">Join room</button></div></section></div><p id="e" class="center">${U.wins} victories, ${U.losses} defeats</p>`)}
 function wait(t){clearInterval(timer);arena(true);const rp=U.rp;show(`<div class="mm"><h2 id="wt">${t}</h2><p id="mt">0:00</p><div class="mmrow"><div class="fighter">${icon(tier(rp),170)}<h3>${esc(U.username)}</h3><span>${TIERS[tier(rp)][0]}, ${rp} RP</span></div><div class="ring"><b>VS</b></div><div class="fighter"><i id="slot">?</i><h3 id="who">Rival</h3><span id="range">Matching your rating</span></div></div><p id="e" role="status"></p><div id="acts"><button onclick="lobby()">Cancel</button></div></div>`);
 const t0=Date.now();timer=setInterval(()=>{const s=(Date.now()-t0)/1000|0;if(!$('mt'))return;$('mt').textContent=(s/60|0)+':'+String(s%60).padStart(2,'0');if(M?.req.action==='queue')$('range').textContent=`Searching ${Math.max(0,rp-150-s*10)} to ${rp+150+s*10} RP`},1000)}
+function copyCode(){navigator.clipboard.writeText($('slot').textContent).then(()=>$('copy').textContent='Copied',()=>$('e').textContent='Select the code and copy it.')}
 function offline(msg){clearInterval(timer);$('wt').textContent="Can't connect";$('mt').textContent='';$('range').textContent='';document.querySelector('.mm').classList.add('down');$('e').textContent=msg;$('acts').innerHTML='<button class="main" onclick="start(M.req)">Try again</button><button onclick="lobby()">Back to arena</button>'}
-function start(req){if(!sb)return $('e').textContent='Duels need Supabase. See README.md.';quit();wait(req.action==='queue'?'Searching for a rival':'Opening the room');M={req};tick()}
-async function tick(){const m=M;if(!m)return;try{const v=await api(m.id&&!(m.req.action==='queue'&&m.status==='waiting')?{action:'state',id:m.id}:m.req);if(M!==m)return;m.fails=0;apply(v)}catch(e){if(M!==m)return;if($('acts')){if((m.fails=(m.fails||0)+1)>2)return offline(e.message)}else if($('e'))$('e').textContent=e.message}if(M===m&&!['done','void'].includes(m.status))poll=setTimeout(tick,1500)}
-function apply(v){const m=M;m.id=v.id;m.status=v.status;if(v.status==='waiting'){if(m.req.action==='create'){$('wt').textContent='Send this code to your friend';$('slot').textContent=v.code;$('slot').className='code';$('who').textContent='Friend';$('range').textContent='Waiting to join'}return}if(v.status==='done')return result(v);if(v.status==='void'){clearInterval(timer);$('m').innerHTML='<div class="panel center"><h2>Match voided</h2><p>The judge was unreachable. No rating changed.</p><button onclick="lobby()">Return to arena</button></div>';return}
+function roomScreen(req){clearInterval(timer);arena(true);const host=req.action==='create';show(`<div class="mm"><h2 id="wt">${host?'Your private room':'Joining room'}</h2><div class="panel center roombox"><p id="range">${host?'Creating your code…':"Looking for your friend's room…"}</p><div id="slot" class="roomcode">${host?'······':esc(req.code)}</div><p id="e" role="status"></p></div><p id="mt"></p><div id="acts"><button onclick="lobby()">Cancel</button></div></div>`)}
+function start(req){if(!sb)return $('e').textContent='Duels need Supabase. See README.md.';quit();req.action==='queue'?wait('Searching for a rival'):roomScreen(req);M={req};tick()}
+async function tick(){const m=M;if(!m)return;try{const v=await api(m.id&&!(m.req.action==='queue'&&m.status==='waiting')?{action:'state',id:m.id}:m.req);if(M!==m)return;m.fails=0;apply(v)}catch(e){if(M!==m)return;if($('acts')){if((m.fails=(m.fails||0)+1)>2)return offline(e.message)}else if($('e'))$('e').textContent=e.message}if(M===m&&!['done','void'].includes(m.status))poll=setTimeout(tick,m.on&&!m.sealed&&m.status==='active'?6000:2500)}
+function apply(v){const m=M;if(m.over)return;if(v.status==='done')m.over=1;m.id=v.id;m.status=v.status;if(v.status==='waiting'){if(m.req.action==='create'&&!m.shown){m.shown=1;$('slot').textContent=v.code;$('range').textContent='Send this code to your friend. The duel starts when they join.';$('acts').insertAdjacentHTML('afterbegin','<button class="main" id="copy" onclick="copyCode()">Copy code</button>')}return}if(v.status==='done')return result(v);if(v.status==='void'){clearInterval(timer);$('m').innerHTML='<div class="panel center"><h2>Match voided</h2><p>The judge was unreachable. No rating changed.</p><button onclick="lobby()">Return to arena</button></div>';return}
 if(!m.on)board(v);m.end=Date.now()+v.left*1000;if(v.sealed)lockUI();if(v.status==='judging')$('e').textContent='The judge is deliberating…'}
 function board(v){const m=M,s=v.brief;clearInterval(timer);m.on=1;m.end=Date.now()+v.left*1000;
 show(`<div class="panel red center"><div class="vs"><div>${icon(tier(U.rp),100)}<h2>${esc(U.username)}</h2><p>You</p></div><div><h3>versus</h3><h1 id="t"></h1></div><div>${icon(tier(+v.foe.rp),100)}<h2>${esc(v.foe.username)}</h2><p id="foe">Waiting</p></div></div><div class="bar"><i id="f"></i></div></div><div class="panel"><h3>Your decree</h3><p>Write a prompt that gets an AI to <b>${esc(s.task)}</b> for <b>${esc(s.who)}</b>. Keep in mind that ${esc(s.rule)}.<br>Royal edict: <b>${esc(s.edict)}</b>.</p><textarea id="p" maxlength="2000" spellcheck="false" aria-label="Your prompt" onpaste="return false" ondrop="return false"></textarea><p id="e">Pasting is off. Scores within 2 points are a draw.</p>${v.ranked?'':'<button id="mic" onclick="voice()">Speak your prompt</button> <canvas id="gm" width="480" height="80" hidden></canvas>'}<button class="main" id="lk" onclick="seal()">Seal prompt</button></div>`);
-const live=sealed=>ch?.send({type:'broadcast',event:'live',payload:{words:($('p')?.value.match(/\S+/g)||[]).length,sealed}});m.live=live;
+let last='',at=0;const live=sealed=>{const words=($('p')?.value.match(/\S+/g)||[]).length,key=words+':'+sealed;if(!ch||key===last||(!sealed&&Date.now()-at<4000))return;last=key;at=Date.now();ch.send({type:'broadcast',event:'live',payload:{words,sealed}})};m.live=live;
 if(sb){ch=sb.channel('m:'+v.id);ch.on('broadcast',{event:'live'},({payload:p})=>{if($('foe'))$('foe').textContent=p.sealed?'Sealed':(+p.words||0)+' words'}).subscribe()}
 let n=0;timer=setInterval(()=>{const left=(m.end-Date.now())/1000,ready=left>180;$('t').textContent=Math.max(0,Math.ceil(ready?left-180:left));$('f').style.width=Math.min(100,Math.max(0,left/1.8))+'%';if(!m.sealed){$('p').disabled=$('lk').disabled=ready;if(left<=0)seal()}if(++n%4===0)live(!!m.sealed)},250)}
 function lockUI(){M.sealed=1;rec?.stop();$('p').disabled=$('lk').disabled=true;$('lk').textContent='Sealed'}
-async function seal(){const m=M;if(!m||m.sealed)return;const prompt=$('p').value;lockUI();m.live(true);$('e').textContent='Sealed. Awaiting your rival…';try{await api({action:'submit',id:m.id,prompt})}catch(e){if(M!==m)return;$('e').textContent=e.message;if(m.end>Date.now()){m.sealed=0;$('p').disabled=$('lk').disabled=false;$('lk').textContent='Seal prompt'}}}
+async function seal(){const m=M;if(!m||m.sealed)return;const prompt=$('p').value;lockUI();m.live(true);$('e').textContent='Sealed. Awaiting your rival…';try{const v=await api({action:'submit',id:m.id,prompt});if(M===m)apply(v)}catch(e){if(M!==m)return;$('e').textContent=e.message;if(m.end>Date.now()){m.sealed=0;$('p').disabled=$('lk').disabled=false;$('lk').textContent='Seal prompt'}}}
 async function result(v){const m=M,r=v.result;clearInterval(timer);if(ch){sb.removeChannel(ch);ch=null}if(sb){const{data}=await sb.from('profiles').select().eq('id',U.id).single();if(data)U=data}if(M!==m)return;
 show(`<div class="panel ${r.outcome<0?'':'red'} center">${icon(tier(U.rp),130)}<h1>${r.outcome>0?'Victory':r.outcome<0?'Defeat':'Draw'}</h1><h2>${+r.mine.total} vs ${+r.theirs.total}</h2><h3>${v.ranked?(r.delta>0?'+':'')+r.delta+' RP':'Unranked'}</h3></div><div class="panel">${Object.entries(r.mine.scores).map(([k,x])=>`${esc(k)}: ${+x} (rival ${+r.theirs.scores[k]})<div class="bar"><i style="width:${x*5}%"></i></div>`).join('')}<ul>${r.mine.tips.map(t=>`<li>${esc(t)}</li>`).join('')}</ul><button class="main" onclick="lobby()">Return to arena</button></div>`)}
 const CREED=['Learns to give a clear order','Names the reader','Shapes the answer','Plans for the unexpected','Cuts every wasted word','Writes prompts that outlive models'];
