@@ -1,1 +1,1 @@
-{"type":"module","dependencies":{"@supabase/supabase-js":"^2.45.4"}}
+{"type":"module","engines":{"node":"22.x"},"dependencies":{"@supabase/supabase-js":"^2.45.4"}}

@@ -1,10 +1,8 @@
-// All art is painted in code: scene, window frames and rank emblems.
+// Window frames, the logo and rank emblems are painted in code.
 const BAY=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5],dz=(x,y)=>(BAY[(y&3)*4+(x&3)]+.5)/16;
 const mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return[c,c.getContext('2d')]};
 const dot=(g,x,y,c,w=1,h=1)=>{g.fillStyle=c;g.fillRect(Math.round(x),Math.round(y),w,h)};
-const tone=(g,x,y,pal,v)=>{const t=Math.max(0,Math.min(.999,v))*(pal.length-1),i=t|0;dot(g,x,y,pal[t-i>dz(x,y)*.7+.15?i+1:i])};
 const mix=(a,b,t)=>'#'+[1,3,5].map(k=>Math.round(parseInt(a.slice(k,k+2),16)*(1-t)+parseInt(b.slice(k,k+2),16)*t).toString(16).padStart(2,'0')).join('');
-let seed=11;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
 
 // The arena painting is shown still; CSS sizes it.
 function backdrop(){frames()}

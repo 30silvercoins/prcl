@@ -7,7 +7,7 @@ h1,h2,h3{text-shadow:2px 2px 0 var(--ink)}h2{font-size:2rem;color:var(--brass);m
 .match::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(circle,#f4d58a40 1px,transparent 1.4px) 0 0/6px 6px;-webkit-mask:linear-gradient(transparent 35%,#000);mask:linear-gradient(transparent 35%,#000)}
 main{max-width:1100px;margin:auto;padding:20px}.center{text-align:center}
 img.em{image-rendering:pixelated;vertical-align:middle;flex:none}
-.intro main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:4vh 20px 6vh}
+.intro main{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:space-between;text-align:center;padding:4vh 20px 6vh}
 .intro h1{font-size:clamp(3rem,9vw,6.4rem);line-height:.86;color:#ffd978;text-shadow:0 3px 0 #b97a24,0 6px 0 #7a4718,0 9px 0 var(--ink),0 16px 30px #000a;letter-spacing:.02em}
 .panel,nav{border:16px solid transparent;border-image:var(--panel) 8 fill/16px;image-rendering:pixelated;padding:12px 16px;margin-bottom:20px}
 .panel.red{border-image-source:var(--red)}
@@ -19,7 +19,7 @@ button:hover{filter:drop-shadow(0 5px 0 var(--ink)) brightness(1.18)}button:acti
 .intro button{height:68px;min-width:320px;font-size:28px}
 input,textarea{width:100%;font:inherit;color:#2a1c18;background:none;border:14px solid transparent;border-image:var(--parch) 8 fill/14px;image-rendering:pixelated;padding:4px 8px;margin:6px 0}textarea{min-height:190px;line-height:1.55;resize:vertical}
 ::placeholder{color:#7a6a5a}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}.grid>.panel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.grid>.panel>br{display:none}.grid>.panel>p{margin-bottom:14px;max-width:34ch}.grid>.red>button{margin-top:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}.grid>.panel{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px}.grid>.panel>p{margin-bottom:14px;max-width:34ch}.grid>.red>button{margin-top:auto}
 .join{display:flex;gap:6px;width:100%;align-items:center}.join input{margin:0 0 6px;min-width:0;height:54px}.join button{min-width:0;flex:none}
 .bar{height:14px;background:var(--ink);border:2px solid #6b4a36;margin-bottom:10px}.bar i{display:block;height:100%;background:repeating-linear-gradient(90deg,#f4d58a 0 8px,#b9822c 8px 10px);transition:width .25s linear}
 .ladder{display:grid;grid-template-columns:repeat(6,minmax(140px,1fr));gap:8px;align-items:end;overflow-x:auto;margin-bottom:28px;padding-top:8px}
@@ -50,7 +50,7 @@ input,textarea{box-shadow:inset 0 4px 8px #0005}
 
 /* colosseum theme */
 :root{--ink:#140a1f;--ivory:#f7e9e4;--brass:#ffc857}body{background:#1b0f2b}
-#bg{overflow:hidden}#bg>div{position:absolute}#bg img,#bg canvas{position:absolute;inset:0;width:100%;height:100%}#bg canvas{image-rendering:pixelated;mix-blend-mode:screen}
+#bg img{position:absolute;inset:0;width:100%;height:100%}
 body:not(.intro) #bg{filter:brightness(.45) saturate(1.05)}.intro #bg{filter:none}body.match #bg{filter:brightness(.3)}
 .match::before{background-image:radial-gradient(circle,#b79cff55 1px,transparent 1.4px)}
 .intro main{align-items:flex-start;justify-content:flex-end;text-align:left;gap:22px;padding:5vh 5vw;max-width:none;position:relative}
@@ -65,3 +65,7 @@ button.main,.intro button{color:#2a0a14;text-shadow:0 1px 0 #ffd99a;filter:drop-
 .logo{width:256px;height:256px;image-rendering:pixelated;filter:drop-shadow(0 8px 8px #000c);margin:0 0 -12px -8px}
 @media(max-height:760px),(max-width:700px){.logo{width:128px;height:128px;margin:0}}
 #bg img{object-fit:cover;object-position:60% 50%;image-rendering:auto}
+/* small phones */
+.grid{grid-template-columns:repeat(auto-fit,minmax(min(300px,100%),1fr))}.grid>*,.ladder,.row>*,.panel,textarea{min-width:0}
+.row h3{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}main{overflow-wrap:anywhere}
+@media(max-width:480px){main{padding:10px}button{min-width:0}nav .me{width:100%}nav button{flex:1;min-width:0;padding:0 6px}.vs{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:4px}.vs h2{font-size:.95rem}.join{flex-wrap:wrap}.join button{flex:1}.intro button{min-width:0;width:100%}.intro h1{font-size:clamp(2.6rem,15vw,3.6rem)}.row{grid-template-columns:20px 56px minmax(0,1fr) auto;gap:6px}.row h3{font-size:1rem}}
